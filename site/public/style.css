@@ -114,6 +114,15 @@ h1 span {
   font-size: 0.8em;
   margin-left: 0.1em;
 }
+.intro a {
+  display: inline-block;
+  margin-top: 16px;
+  font: 14px var(--mono);
+  color: var(--blue);
+}
+.intro a:hover {
+  text-decoration: underline;
+}
 .intro p {
   font-size: clamp(18px, 1.55vw, 23px);
   letter-spacing: -0.026em;
