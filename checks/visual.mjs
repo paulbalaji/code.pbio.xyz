@@ -105,7 +105,7 @@ async function layout(p, site) {
 let passed = 0,
   failed = 0;
 for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch();
+  const browser = await engine.launch({ headless: process.env.HEADED !== "1" });
   try {
     for (const [site, url] of sites) {
       const p = await browser.newPage({
