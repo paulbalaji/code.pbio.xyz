@@ -322,14 +322,16 @@ article {
 #safu {
   --bg: #f6f5ed;
 }
+/* Trim the thin borders captured in these two screenshots. */
+[id="6f-shm"] img,
 #votepaul2016 img {
-  object-position: center 22%;
+  width: auto;
+  height: 102%;
 }
 #votepaul2016 {
   --bg: #fbefe7;
 }
 #votepaul2016 img {
-  object-fit: contain;
   mix-blend-mode: multiply;
 }
 h2 {
