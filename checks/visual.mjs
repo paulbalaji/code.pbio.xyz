@@ -112,6 +112,12 @@ for (const engine of [chromium, webkit]) {
         reducedMotion: "reduce",
         viewport: { width: sizes[0][0], height: sizes[0][1] },
       });
+      // Desktop Linux reserves a scrollbar gutter. Match the content width of
+      // headless Chromium and the macOS reference captures at every breakpoint.
+      if (engine === chromium && process.env.HEADED === "1") {
+        const session = await p.context().newCDPSession(p);
+        await session.send("Emulation.setScrollbarsHidden", { hidden: true });
+      }
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
       p.setDefaultTimeout(8500);
