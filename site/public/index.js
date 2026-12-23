@@ -30,11 +30,13 @@ for (const button of buttons)
   button.onclick = () => {
     category = button.dataset.category;
     filter();
+    draw();
   };
 $("#empty button").onclick = () => {
   category = "All";
   input.value = "";
   filter();
+  draw();
   input.focus();
 };
 document.addEventListener("keydown", (e) => {
@@ -62,7 +64,13 @@ filter();
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const symbols = " .:+*x%#@";
+const glyphs = {
+  All: " .:+*x%#@",
+  Simulations: " .·~-≈+∿∞",
+  Experiments: " .:°o+*OX",
+  Tools: " .:/<>[]#",
+  Archive: " .:012016",
+};
 let w,
   h,
   pointer,
@@ -71,6 +79,7 @@ let w,
   previous = 0,
   visible = true;
 function draw() {
+  const symbols = glyphs[category] ?? glyphs.All;
   ctx.clearRect(0, 0, w, h);
   const gap = Math.min(10, Math.max(w / 62, 5));
   ctx.font = "bold " + Math.round(gap * 1.28) + "px monospace";
