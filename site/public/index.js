@@ -61,7 +61,7 @@ for (const button of document.querySelectorAll(".layout button")) {
 filter();
 
 // Sample a travelling wave at a grid of fixed character positions.
-const canvas = $("canvas");
+const canvas = $(".intro canvas");
 const ctx = canvas.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const glyphs = {
@@ -89,11 +89,11 @@ function draw() {
     const a = Math.sin(7 * x - phase);
     const b = Math.cos(14 * x + phase * 0.7);
     const envelope = Math.pow(Math.sin(Math.PI * x), 0.5);
+    const bend = pointer
+      ? 0.16 * Math.exp(-Math.pow((x - pointer.x) * 6, 2)) * (pointer.y - 0.5) * 3
+      : 0;
     for (let row = gap; row < h; row += gap) {
       const y = row / h - 0.5;
-      const bend = pointer
-        ? 0.16 * Math.exp(-Math.pow((x - pointer.x) * 6, 2)) * (pointer.y - 0.5) * 3
-        : 0;
       const line = y - (0.2 * a + 0.07 * b) * envelope - bend;
       const intensity =
         (0.57 + 0.39 * Math.sin(27 * line + x * 6 + phase)) *
@@ -108,7 +108,7 @@ function draw() {
   }
 }
 function tick(t) {
-  if (!visible || reduced.matches) return;
+  if (!visible || reduced.matches || document.hidden) return;
   if (t - previous > 52) {
     phase += Math.min((t - previous) / 1000, 0.08) * 0.75;
     draw();
@@ -124,8 +124,8 @@ function restart() {
   canvas.width = w * ratio;
   canvas.height = h * ratio;
   ctx.scale(ratio, ratio);
-  draw();
-  if (visible && !reduced.matches) frame = requestAnimationFrame(tick);
+  if (visible) draw();
+  if (visible && !reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
 }
 canvas.onpointermove = (e) => {
   pointer = { x: e.offsetX / w, y: e.offsetY / h };
@@ -139,3 +139,5 @@ new IntersectionObserver(([entry]) => {
   restart();
 }).observe(canvas);
 reduced.addEventListener("change", restart);
+
+document.addEventListener("visibilitychange", restart);

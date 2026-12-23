@@ -24,9 +24,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/previews.js"></script>
     <script src="/index.js" defer></script>
   </head>
   <body>
+    <a class="skip" href="#projects">Skip to projects</a>
     <header>
       <a href="https://pbio.xyz/" class="brand"
         ><img src="/mark.svg" height="32" width="32" alt="" />Paul Balaji</a
@@ -69,7 +71,7 @@
         </div>
       </div>
       <div id="result" role="status"></div>
-      <div class="gallery"><!--projects--></div>
+      <div class="gallery" tabindex="-1" id="projects"><!--projects--></div>
       <p id="empty" hidden>No projects found. <button>Clear filters</button></p>
     </main>
     <footer>

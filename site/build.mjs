@@ -98,9 +98,11 @@ const gallery = projects
     const image = "art/" + id + "." + ext;
     const body = readFileSync("public/" + image);
     if (!body.length) throw Error("Missing preview for " + title);
+    const diagram = ["lab", "6f-cosmicray", "arm-snake", "hopfield", "6f-shm"].includes(id);
+    const thumb = `<img alt="" src="/${image}" ${i >= 3 ? 'loading="lazy"' : ""}>`;
     return `<article data-kind="${category}" id="${id}">
  <a class="project" href="https://${origin}/">
- <div class="art"><img alt="" src="/${image}" ${i >= 6 ? 'loading="lazy"' : ""}></div>
+ <div class="art"${diagram ? " data-diagram" : ""}>${diagram ? `<noscript>${thumb}</noscript>` : thumb}</div>
  <h2>${title}<span aria-hidden="true">↗</span></h2>
  <p>${description}</p>
  </a>
