@@ -145,7 +145,9 @@ for (const engine of [chromium, webkit]) {
             if (errors.length) throw Error(errors.splice(0).join("; "));
             if (engine === chromium) {
               if (width === 1504 || width === 390) await audit(p);
-              await compare(shot, key);
+              // Allonsy puts the host OS first and uses system fonts.
+              const linuxDownload = site === "allonsy" && process.platform === "linux";
+              await compare(shot, linuxDownload ? key + "-linux" : key);
             }
             passed++;
           } catch (e) {
